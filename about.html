@@ -1,982 +1,393 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shekhar Netralaya | Advanced ENT & Eye Care</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --bg-color: #f0f4f8;
-            --primary-glow: #0088ff;
-            --secondary-glow: #8a2be2;
-            --theme-purple: rgba(45, 15, 80, 0.95);
-            --theme-purple-solid: #1e0a3c;
-            --text-main: #1a202c;
-            --text-muted: #4a5568;
-            --glass-bg: rgba(255, 255, 255, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.8);
-            --font-main: 'Inter', sans-serif;
-            --transition: all 0.3s ease;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-main);
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        .bg-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(120px);
-            z-index: -1;
-            opacity: 0.25;
-        }
-
-        .orb-1 {
-            top: -10%;
-            left: -10%;
-            width: 500px;
-            height: 500px;
-            background: #8a2be2;
-        }
-
-        .orb-2 {
-            top: 40%;
-            right: -10%;
-            width: 400px;
-            height: 400px;
-            background: #00e5ff;
-        }
-
-        .orb-3 {
-            bottom: -5%;
-            left: 20%;
-            width: 600px;
-            height: 600px;
-            background: #4b0082;
-        }
-
-        a {
-            text-decoration: none;
-            color: var(--text-main);
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        .glass-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 35px;
-            transition: var(--transition);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-        }
-
-        .glass-card:hover {
-            border-color: rgba(0, 136, 255, 0.3);
-            box-shadow: 0 15px 35px rgba(0, 136, 255, 0.15);
-            transform: translateY(-5px);
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 28px;
-            border-radius: 30px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            border: none;
-            font-family: var(--font-main);
-        }
-
-        .btn-glow {
-            background: linear-gradient(45deg, #8a2be2, var(--primary-glow));
-            color: white;
-            box-shadow: 0 5px 15px rgba(0, 136, 255, 0.3);
-        }
-
-        .btn-glow:hover {
-            box-shadow: 0 8px 20px rgba(0, 136, 255, 0.5);
-            transform: scale(1.05);
-            color: white;
-        }
-
-        section {
-            padding: 100px 10%;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            background: linear-gradient(to right, #1e0a3c, var(--primary-glow));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 700;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--primary-glow);
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-            font-weight: 600;
-        }
-
-        .about-wrapper {
-            max-width: 900px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .about-text {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            line-height: 1.8;
-            margin-top: 20px;
-        }
-
-        .about-text strong {
-            color: #1e0a3c;
-            font-size: 1.25rem;
-            display: block;
-            margin-bottom: 15px;
-        }
-
-        .service-quote {
-            text-align: center;
-            font-style: italic;
-            color: var(--text-muted);
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 50px;
-            line-height: 1.6;
-            padding: 20px;
-            border-left: 4px solid var(--primary-glow);
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 0 15px 15px 0;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
-        }
-
-        .hidden {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-
-        .show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 3%;
-            background: rgba(45, 15, 80, 0.95);
-            backdrop-filter: blur(20px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #00e5ff;
-            min-width: fit-content;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .nav-links a {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: white;
-            transition: all 0.3s ease;
-            letter-spacing: 0.5px;
-            padding: 8px 0;
-            white-space: nowrap;
-        }
-
-        .nav-links a:not(.nav-btn):hover {
-            color: #00e5ff;
-            text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: #00e5ff;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        .service-list h3 {
-            font-size: 2rem;
-            color: var(--primary-glow);
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .service-list ul li {
-            font-size: 1.05rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .service-list ul li:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .service-list ul li::before {
-            content: "✓";
-            color: var(--primary-glow);
-            font-weight: bold;
-        }
-
-        .feature-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            flex-wrap: wrap;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .feature-list {
-            flex: 1;
-            min-width: 300px;
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-        }
-
-        .feature-item {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-            padding: 25px;
-            border-radius: 15px;
-            background: rgba(255, 255, 255, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            animation: pulseSlide 3s infinite alternate ease-in-out;
-        }
-
-        .feature-item:nth-child(2) {
-            animation-delay: 1s;
-        }
-
-        .feature-item:nth-child(3) {
-            animation-delay: 2s;
-        }
-
-        @keyframes pulseSlide {
-            0% {
-                transform: translateX(0);
-                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            }
-
-            100% {
-                transform: translateX(10px);
-                box-shadow: 0 10px 25px rgba(0, 136, 255, 0.2);
-                border-color: var(--primary-glow);
-            }
-        }
-
-        .feature-icon {
-            color: var(--primary-glow);
-            font-size: 2.5rem;
-            margin-top: 5px;
-        }
-
-        .feature-text h4 {
-            font-size: 1.3rem;
-            color: var(--theme-purple-solid);
-            margin-bottom: 8px;
-        }
-
-        .feature-text p {
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .feature-image-container {
-            flex: 1;
-            min-width: 300px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .static-img {
-            max-width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-        }
-
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-        }
-
-        .doctor-card {
-            text-align: center;
-            padding: 0;
-            overflow: hidden;
-            background: white;
-        }
-
-        .doctor-img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-
-        .doctor-info {
-            padding: 20px;
-        }
-
-        .doctor-info h3 {
-            font-size: 1.3rem;
-            margin-bottom: 5px;
-            color: var(--text-main);
-        }
-
-        .doctor-info p {
-            color: var(--primary-glow);
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .appointment-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
-
-        .form-group label {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .form-control {
-            background: white;
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            padding: 12px 15px;
-            border-radius: 10px;
-            color: var(--text-main);
-            font-family: var(--font-main);
-            outline: none;
-            transition: var(--transition);
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
-        }
-
-        .form-control:focus {
-            border-color: var(--primary-glow);
-            box-shadow: 0 0 0 3px rgba(0, 136, 255, 0.1);
-        }
-
-        select.form-control {
-            appearance: none;
-            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230088ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-            background-repeat: no-repeat;
-            background-position: right 1rem center;
-            background-size: 1em;
-        }
-
-        select.form-control option {
-            background-color: white;
-            color: var(--text-main);
-        }
-
-        footer {
-            background: var(--theme-purple-solid);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 60px 10% 20px;
-            color: white;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-col h4 {
-            font-size: 1.2rem;
-            color: #00e5ff;
-            margin-bottom: 20px;
-        }
-
-        .footer-col p,
-        .footer-col a {
-            color: #b8a6d9;
-            margin-bottom: 10px;
-            display: block;
-            transition: var(--transition);
-        }
-
-        .footer-col a:hover {
-            color: #00e5ff;
-            padding-left: 5px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .social-links a {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            transition: var(--transition);
-        }
-
-        .social-links a:hover {
-            background: #00e5ff;
-            box-shadow: 0 0 15px #00e5ff;
-            transform: translateY(-3px);
-            color: var(--theme-purple-solid);
-        }
-
-        .copyright {
-            text-align: center;
-            color: #b8a6d9;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.9rem;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(5px);
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .modal.show-modal {
-            display: flex;
-            opacity: 1;
-        }
-
-        .modal-content {
-            position: relative;
-            width: 90%;
-            max-width: 600px;
-            animation: slideIn 0.4s ease forwards;
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateY(-50px);
-                opacity: 0;
-            }
-
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 20px;
-            right: 25px;
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .close-btn:hover {
-            color: var(--primary-glow);
-        }
-
-        #galleryLightbox {
-            z-index: 3000;
-        }
-
-        .lightbox-content {
-            position: relative;
-            max-width: 90%;
-            max-height: 90vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: transparent;
-            box-shadow: none;
-            border: none;
-        }
-
-        .lightbox-content img {
-            max-width: 100%;
-            max-height: 85vh;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-            object-fit: contain;
-        }
-
-        .lb-close {
-            position: fixed;
-            top: 20px;
-            right: 30px;
-            color: white;
-            font-size: 2.5rem;
-            cursor: pointer;
-            z-index: 3010;
-            transition: color 0.3s ease;
-        }
-
-        .lb-close:hover {
-            color: var(--primary-glow);
-        }
-
-        .lb-btn {
-            position: fixed;
-            top: 50%;
-            transform: translateY(-50%);
-            color: white;
-            font-size: 3rem;
-            cursor: pointer;
-            z-index: 3010;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-        }
-
-        .lb-btn:hover {
-            background: var(--primary-glow);
-        }
-
-        .lb-prev {
-            left: 20px;
-        }
-
-        .lb-next {
-            right: 20px;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                position: absolute;
-                top: 70px;
-                left: -100%;
-                width: 100%;
-                background: var(--theme-purple-solid);
-                flex-direction: column;
-                align-items: center;
-                padding: 40px 0;
-                transition: all 0.3s ease;
-            }
-
-            .nav-links.active {
-                left: 0;
-            }
-
-            .menu-toggle {
-                display: block;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .feature-container {
-                flex-direction: column;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./css/about.css" />
+  </head>
+
+  <body>
     <div class="bg-orb orb-1"></div>
     <div class="bg-orb orb-2"></div>
     <div class="bg-orb orb-3"></div>
 
     <nav>
-        <div class="logo">
-            <i class="fa-solid fa-hospital"></i> SHEKHAR-NETRALAYA
-        </div>
-        <ul class="nav-links">
-            <li><a href="shekhar.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="shekhar.html#services">Services</a></li>
-            <li><a href="shekhar.html#work">Portfolio</a></li>
-            <li><a href="shekhar.html#partners">Partners</a></li>
-            <li><a href="shekhar.html#team-section">Doctors</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#" id="openModalBtn" class="btn btn-glow nav-btn">Book Now</a>
-            </li>
-        </ul>
-        <div class="menu-toggle">
-            <i class="fa-solid fa-bars"></i>
-        </div>
+      <div class="logo">
+        <i class="fa-solid fa-hospital"></i> SHEKHAR-NETRALAYA
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#work">Portfolio</a></li>
+        <li><a href="index.html#partners">Partners</a></li>
+        <li><a href="index.html#team-section">Doctors</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a href="#" id="openModalBtn" class="btn btn-glow nav-btn"
+            >Book Now</a
+          >
+        </li>
+      </ul>
+      <div class="menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
     </nav>
 
     <section id="about">
-        <h1 class="section-title hidden">About Us</h1>
-        <h2 class="section-subtitle hidden">Who We Are & What We Do</h2>
+      <h1 class="section-title hidden">About Us</h1>
+      <h2 class="section-subtitle hidden">Who We Are & What We Do</h2>
 
-        <div class="glass-card about-wrapper hidden">
-            <h2 style="font-size:1.8rem; color:#1e0a3c;">
-                Welcome to Shekhar-Netralaya and ENT Hospital
-            </h2>
+      <div class="glass-card about-wrapper hidden">
+        <h2 style="font-size: 1.8rem; color: #1e0a3c">
+          Welcome to Shekhar-Netralaya and ENT Hospital
+        </h2>
 
-            <p class="about-text">
-                The best team in town is ready to help you! Shekhar-Netralaya is a premier healthcare institution
-                dedicated exclusively to advanced Eye and ENT treatments.
-                We are a team of highly experienced doctors, surgeons, and compassionate professionals equipped with
-                modern medical technology.
-            </p>
+        <p class="about-text">
+          The best team in town is ready to help you! Shekhar-Netralaya is a
+          premier healthcare institution dedicated exclusively to advanced Eye
+          and ENT treatments. We are a team of highly experienced doctors,
+          surgeons, and compassionate professionals equipped with modern medical
+          technology.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top: 40px">
+        <div class="glass-card hidden">
+          <h3 style="color: var(--primary-glow)">Our Mission</h3>
+          <p class="about-text">
+            To deliver world-class, AI-assisted diagnostics and precision
+            surgical care in a patient-friendly environment, ensuring
+            personalized treatment for every patient.
+          </p>
         </div>
 
-        <div class="grid-2" style="margin-top:40px;">
-            <div class="glass-card hidden">
-                <h3 style="color:var(--primary-glow);">Our Mission</h3>
-                <p class="about-text">
-                    To deliver world-class, AI-assisted diagnostics and precision surgical care in a patient-friendly
-                    environment, ensuring personalized treatment for every patient.
-                </p>
-            </div>
-
-            <div class="glass-card hidden">
-                <h3 style="color:var(--primary-glow);">Our Vision</h3>
-                <p class="about-text">
-                    To become a pioneer in sensory healthcare by combining expert doctors with next-generation medical
-                    innovations.
-                </p>
-            </div>
+        <div class="glass-card hidden">
+          <h3 style="color: var(--primary-glow)">Our Vision</h3>
+          <p class="about-text">
+            To become a pioneer in sensory healthcare by combining expert
+            doctors with next-generation medical innovations.
+          </p>
         </div>
+      </div>
 
-        <div class="glass-card hidden" style="margin-top:40px;">
-            <h3 style="color:var(--primary-glow); margin-bottom:20px;">
-                Why Choose Shekhar-Netralaya?
-            </h3>
+      <div class="glass-card hidden" style="margin-top: 40px">
+        <h3 style="color: var(--primary-glow); margin-bottom: 20px">
+          Why Choose Shekhar-Netralaya?
+        </h3>
 
-            <div class="grid-2 service-list">
-                <ul>
-                    <li>World-Class Specialists</li>
-                    <li>Advanced PHACO & Laser Technology</li>
-                    <li>AI-Based Diagnostics</li>
-                    <li>Complete Eye & ENT Care</li>
-                </ul>
+        <div class="grid-2 service-list">
+          <ul>
+            <li>World-Class Specialists</li>
+            <li>Advanced PHACO & Laser Technology</li>
+            <li>AI-Based Diagnostics</li>
+            <li>Complete Eye & ENT Care</li>
+          </ul>
 
-                <ul>
-                    <li>24x7 Power Backup</li>
-                    <li>Indoor Patient Facilities</li>
-                    <li>In-house Pharmacy & X-Ray</li>
-                    <li>Comfortable & Modern Infrastructure</li>
-                </ul>
-            </div>
+          <ul>
+            <li>24x7 Power Backup</li>
+            <li>Indoor Patient Facilities</li>
+            <li>In-house Pharmacy & X-Ray</li>
+            <li>Comfortable & Modern Infrastructure</li>
+          </ul>
         </div>
+      </div>
 
-        <div class="glass-card about-wrapper hidden" style="margin-top:40px;">
-            <h3 style="color:#1e0a3c;">Our Commitment</h3>
-            <p class="about-text">
-                At Shekhar-Netralaya, we don’t just treat diseases — we improve quality of life.
-                Our advanced infrastructure and expert care ensure that your vision and hearing are always our top
-                priority.
-            </p>
-        </div>
+      <div class="glass-card about-wrapper hidden" style="margin-top: 40px">
+        <h3 style="color: #1e0a3c">Our Commitment</h3>
+        <p class="about-text">
+          At Shekhar-Netralaya, we don’t just treat diseases — we improve
+          quality of life. Our advanced infrastructure and expert care ensure
+          that your vision and hearing are always our top priority.
+        </p>
+      </div>
     </section>
 
-    <section id="features"
-        style="background-color: var(--glass-bg); backdrop-filter: blur(10px); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);">
-        <div class="feature-container">
-            <div class="feature-list">
-                <div class="feature-item hidden">
-                    <div class="feature-icon"><i class="fa-solid fa-staff-snake"></i></div>
-                    <div class="feature-text">
-                        <h4>Leading the way in ENT and Eye healthcare.</h4>
-                        <p>Providing the highest level of care with the latest technology in ENT and Ophthalmology.</p>
-                    </div>
-                </div>
-
-                <div class="feature-item hidden">
-                    <div class="feature-icon"><i class="fa-solid fa-staff-snake"></i></div>
-                    <div class="feature-text">
-                        <h4>Comprehensive care for ear, nose, throat, and eyes.</h4>
-                        <p>Our experienced medical team provides comprehensive and personalized care for all ear, nose,
-                            throat, and eye-related conditions.</p>
-                    </div>
-                </div>
-
-                <div class="feature-item hidden">
-                    <div class="feature-icon"><i class="fa-solid fa-staff-snake"></i></div>
-                    <div class="feature-text">
-                        <h4>Latest technology for diagnosis and treatment.</h4>
-                        <p>We use state-of-the-art technology and equipment to accurately diagnose and effectively treat
-                            various ENT and eye-related conditions for the best possible outcome.</p>
-                    </div>
-                </div>
+    <section
+      id="features"
+      style="
+        background-color: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--glass-border);
+        border-bottom: 1px solid var(--glass-border);
+      "
+    >
+      <div class="feature-container">
+        <div class="feature-list">
+          <div class="feature-item hidden">
+            <div class="feature-icon">
+              <i class="fa-solid fa-staff-snake"></i>
             </div>
-
-            <div class="feature-image-container hidden">
-                <img src="12.png" alt="Medical Checkup Infographics" class="static-img">
+            <div class="feature-text">
+              <h4>Leading the way in ENT and Eye healthcare.</h4>
+              <p>
+                Providing the highest level of care with the latest technology
+                in ENT and Ophthalmology.
+              </p>
             </div>
+          </div>
+
+          <div class="feature-item hidden">
+            <div class="feature-icon">
+              <i class="fa-solid fa-staff-snake"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Comprehensive care for ear, nose, throat, and eyes.</h4>
+              <p>
+                Our experienced medical team provides comprehensive and
+                personalized care for all ear, nose, throat, and eye-related
+                conditions.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-item hidden">
+            <div class="feature-icon">
+              <i class="fa-solid fa-staff-snake"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Latest technology for diagnosis and treatment.</h4>
+              <p>
+                We use state-of-the-art technology and equipment to accurately
+                diagnose and effectively treat various ENT and eye-related
+                conditions for the best possible outcome.
+              </p>
+            </div>
+          </div>
         </div>
+
+        <div class="feature-image-container hidden">
+          <img
+            src="./images/12.png"
+            alt="Medical Checkup Infographics"
+            class="static-img"
+          />
+        </div>
+      </div>
     </section>
 
     <footer id="contact">
-        <div class="footer-grid">
-            <div class="footer-col">
-                <div class="logo" style="margin-bottom: 20px;">
-                    <i class="fa-solid fa-hospital"></i> SHEKHAR-NETRALAYA
-                </div>
-                <h4 style="color: white; margin-bottom: 12px; font-size: 1.1rem; text-transform: uppercase;">ENT
-                    HOSPITAL</h4>
-                <p style="font-weight: 600; color: #00e5ff; font-size: 0.95rem; margin-bottom: 5px;">A unit of Shekhar
-                    Opthalmic Diagoistic Center</p>
-                <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 15px; font-style: italic;">(Registration No.
-                    03/03/01891/PMT/SSI/Dated 13.06.1988)</p>
-                <p style="font-size: 0.95rem; margin-bottom: 20px;">A Super Speciality Hospital for OPD and Indoor
-                    Patient Care</p>
-                <div class="social-links">
-                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <li><a href="./shekhar.html">Home</a></li>
-                <li><a href="shekhar.html#services">Services</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="shekhar.html#partners">Partners</a></li>
-                <li><a href="shekhar.html#team-section">Doctors</a></li>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 20px">
+            <i class="fa-solid fa-hospital"></i> SHEKHAR-NETRALAYA
+          </div>
+          <h4
+            style="
+              color: white;
+              margin-bottom: 12px;
+              font-size: 1.1rem;
+              text-transform: uppercase;
+            "
+          >
+            ENT HOSPITAL
+          </h4>
+          <p
+            style="
+              font-weight: 600;
+              color: #00e5ff;
+              font-size: 0.95rem;
+              margin-bottom: 5px;
+            "
+          >
+            A unit of Shekhar Opthalmic Diagoistic Center
+          </p>
+          <p
+            style="
+              font-size: 0.8rem;
+              opacity: 0.7;
+              margin-bottom: 15px;
+              font-style: italic;
+            "
+          >
+            (Registration No. 03/03/01891/PMT/SSI/Dated 13.06.1988)
+          </p>
+          <p style="font-size: 0.95rem; margin-bottom: 20px">
+            A Super Speciality Hospital for OPD and Indoor Patient Care
+          </p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="index.html#partners">Partners</a></li>
+          <li><a href="index.html#team-section">Doctors</a></li>
 
-                <li><a href="#appointment">Book Appointment</a></li>
-            </div>
-            <div class="footer-col contact-col">
-                <h4>Contact Us</h4>
-                <p style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 18px; line-height: 1.5;">
-                    <i class="fa-solid fa-location-dot" style="margin-top: 5px; color: #00e5ff;"></i>
-                    <span>North of Zila School, Naka No. 6, Karamganj,<br>PO - Laheriasarai, Dist - Darbhanga-
-                        846001</span>
-                </p>
-                <p style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-                    <i class="fa-solid fa-phone" style="color: #00e5ff;"></i>
-                    <span><strong>Eye:</strong> 8877855557, 7545007788</span>
-                </p>
-                <p style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-                    <i class="fa-solid fa-phone" style="color: #00e5ff;"></i>
-                    <span><strong>ENT:</strong> 8406884455</span>
-                </p>
-                <p style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-                    <i class="fa-solid fa-phone" style="color: #00e5ff;"></i>
-                    <span><strong>Reception:</strong> 06272-355861</span>
-                </p>
-            </div>
+          <li><a href="#appointment">Book Appointment</a></li>
         </div>
-        <div class="copyright">
-            &copy; 2026 Shekhar Netralaya Hospital. All rights reserved. | Designed for the Future.
+        <div class="footer-col contact-col">
+          <h4>Contact Us</h4>
+          <p
+            style="
+              display: flex;
+              align-items: flex-start;
+              gap: 10px;
+              margin-bottom: 18px;
+              line-height: 1.5;
+            "
+          >
+            <i
+              class="fa-solid fa-location-dot"
+              style="margin-top: 5px; color: #00e5ff"
+            ></i>
+            <span
+              >North of Zila School, Naka No. 6, Karamganj,<br />PO -
+              Laheriasarai, Dist - Darbhanga- 846001</span
+            >
+          </p>
+          <p
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              margin-bottom: 10px;
+            "
+          >
+            <i class="fa-solid fa-phone" style="color: #00e5ff"></i>
+            <span><strong>Eye:</strong> 8877855557, 7545007788</span>
+          </p>
+          <p
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              margin-bottom: 10px;
+            "
+          >
+            <i class="fa-solid fa-phone" style="color: #00e5ff"></i>
+            <span><strong>ENT:</strong> 8406884455</span>
+          </p>
+          <p
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              margin-bottom: 10px;
+            "
+          >
+            <i class="fa-solid fa-phone" style="color: #00e5ff"></i>
+            <span><strong>Reception:</strong> 06272-355861</span>
+          </p>
         </div>
+      </div>
+      <div class="copyright">
+        &copy; 2026 Shekhar Netralaya Hospital. All rights reserved. | Designed
+        for the Future.
+      </div>
     </footer>
 
     <div id="bookingModal" class="modal">
-        <div class="modal-content glass-card">
-            <span class="close-btn" id="closeBookingBtn">&times;</span>
-            <h2 class="section-title" style="font-size: 2.2rem; margin-bottom: 25px;">Book Appointment</h2>
-            <form action="#" method="POST"
-                onsubmit="event.preventDefault(); alert('Appointment Request Submitted Successfully!'); document.getElementById('bookingModal').classList.remove('show-modal');">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" class="form-control" placeholder="John Doe" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Phone Number</label>
-                        <input type="tel" class="form-control" placeholder="+91 00000 00000" required>
-                    </div>
+      <div class="modal-content glass-card">
+        <span class="close-btn" id="closeBookingBtn">&times;</span>
+        <h2
+          class="section-title"
+          style="font-size: 2.2rem; margin-bottom: 25px"
+        >
+          Book Appointment
+        </h2>
+        <form
+          action="#"
+          method="POST"
+          onsubmit="
+            event.preventDefault();
+            alert('Appointment Request Submitted Successfully!');
+            document
+              .getElementById('bookingModal')
+              .classList.remove('show-modal');
+          "
+        >
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input
+                type="tel"
+                class="form-control"
+                placeholder="+91 00000 00000"
+                required
+              />
+            </div>
 
-                    <div class="form-group full-width">
-                        <label>Email Address</label>
-                        <input type="email" class="form-control" placeholder="john@example.com" required>
-                    </div>
+            <div class="form-group full-width">
+              <label>Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                placeholder="john@example.com"
+                required
+              />
+            </div>
 
-                    <div class="form-group">
-                        <label>Department</label>
-                        <select class="form-control" required>
-                            <option value="" disabled selected>Select Department</option>
-                            <option value="eye">Eye Care</option>
-                            <option value="ent">ENT Care</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Preferred Date</label>
-                        <input type="date" class="form-control" required>
-                    </div>
-                    <div class="form-group full-width">
-                        <label>Briefly describe your symptoms (Optional)</label>
-                        <textarea class="form-control" rows="3" placeholder="I am experiencing..."></textarea>
-                    </div>
-                    <div class="form-group full-width">
-                        <button type="submit" class="btn btn-glow" style="width: 100%; margin-top: 10px;">Confirm
-                            Booking</button>
-                    </div>
-                </div>
-            </form>
-        </div>
+            <div class="form-group">
+              <label>Department</label>
+              <select class="form-control" required>
+                <option value="" disabled selected>Select Department</option>
+                <option value="eye">Eye Care</option>
+                <option value="ent">ENT Care</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Date</label>
+              <input type="date" class="form-control" required />
+            </div>
+            <div class="form-group full-width">
+              <label>Briefly describe your symptoms (Optional)</label>
+              <textarea
+                class="form-control"
+                rows="3"
+                placeholder="I am experiencing..."
+              ></textarea>
+            </div>
+            <div class="form-group full-width">
+              <button
+                type="submit"
+                class="btn btn-glow"
+                style="width: 100%; margin-top: 10px"
+              >
+                Confirm Booking
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
     </div>
 
     <div id="galleryLightbox" class="modal">
-        <span class="lb-close" id="closeLightboxBtn">&times;</span>
-        <div class="lb-btn lb-prev" id="lbPrevBtn"><i class="fa-solid fa-chevron-left"></i></div>
-        <div class="lightbox-content">
-            <img src="" id="lightboxImg" alt="Enlarged Facility">
-        </div>
-        <div class="lb-btn lb-next" id="lbNextBtn"><i class="fa-solid fa-chevron-right"></i></div>
+      <span class="lb-close" id="closeLightboxBtn">&times;</span>
+      <div class="lb-btn lb-prev" id="lbPrevBtn">
+        <i class="fa-solid fa-chevron-left"></i>
+      </div>
+      <div class="lightbox-content">
+        <img src="" id="lightboxImg" alt="Enlarged Facility" />
+      </div>
+      <div class="lb-btn lb-next" id="lbNextBtn">
+        <i class="fa-solid fa-chevron-right"></i>
+      </div>
     </div>
 
-    <script>
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
-
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            const icon = menuToggle.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark');
-            } else {
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
-            }
-        });
-
-        document.querySelectorAll('.nav-links a:not(#openModalBtn)').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                if (menuToggle.querySelector('i').classList.contains('fa-xmark')) {
-                    menuToggle.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
-                }
-            });
-        });
-
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15
-        };
-
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        const hiddenElements = document.querySelectorAll('.hidden');
-        hiddenElements.forEach((el) => observer.observe(el));
-
-        const bookingModal = document.getElementById("bookingModal");
-        const openBookingBtn = document.getElementById("openModalBtn");
-        const closeBookingBtn = document.getElementById("closeBookingBtn");
-
-        openBookingBtn.onclick = function (e) {
-            e.preventDefault();
-            bookingModal.classList.add('show-modal');
-            navLinks.classList.remove('active');
-            if (menuToggle.querySelector('i').classList.contains('fa-xmark')) {
-                menuToggle.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
-            }
-        }
-
-        closeBookingBtn.onclick = function () {
-            bookingModal.classList.remove('show-modal');
-        }
-    </script>
-</body>
-
+    <script src="./js/about.js"></script>
+  </body>
 </html>
